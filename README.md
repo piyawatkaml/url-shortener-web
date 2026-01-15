@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# URL Shortener Frontend 
 
-## Getting Started
+## Tech Stack
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- REST API (Laravel Backend)
+- Authentication via Bearer Token (Laravel Sanctum)
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## User Roles
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### User
+- Register / Login
+- Create short URLs
+- View only their own shortened URLs
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Admin
+- Login as administrator
+- View all shortened URLs in the system
+- See URL owner information
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## System Flow
 
-To learn more about Next.js, take a look at the following resources:
+1. User registers or logs in
+2. Backend returns an access token
+3. Token is stored in `localStorage`
+4. Frontend attaches token to every API request
+5. User creates a short URL
+6. Short URL is displayed on the dashboard
+7. Visiting `/s/{short_code}` redirects to the original URL
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Main Pages
 
-## Deploy on Vercel
+`/login` User/Admin login 
+`/register` User registration 
+`/dashboard` URL management dashboard 
+`/s/{code}` Redirect endpoint 
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## API Integration
+
+All API requests are proxied through Next.js to avoid CORS issues.
+
+
+## Installation Steps
+- yarn install
+- yarn start
